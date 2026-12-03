@@ -1,18 +1,75 @@
-<img width="1237" height="743" alt="Screenshot 2026-12-03 225554" src="https://github.com/user-attachments/assets/82166a57-175e-4065-a397-894c90834152" />
-<img width="1275" height="822" alt="Screenshot 2026-12-03 225923" src="https://github.com/user-attachments/assets/e2485ae0-791d-4803-afd4-f0b125d106f1" />
-<img width="1390" height="857" alt="Screenshot 2026-12-03 225906" src="https://github.com/user-attachments/assets/360e3468-0b7c-4ad3-889c-1f5ec306fbcb" />
-<img width="602" height="453" alt="Screenshot 2026-12-03 225739" src="https://github.com/user-attachments/assets/f1e5b743-c236-4a45-942c-e98c52f941ab" />
-# Image Caption Generator
+# 🖼️ Image Caption Generator
 
-Upload a photo, then get either an accurate description or a short styled caption.
+An AI web app that turns any photo into an accurate description **and** a short, social-media-ready caption. It combines a pretrained vision model (BLIP) with a fast hosted language model (Groq), served through a simple Gradio interface.
 
-## Get your free API key (Groq)
+## ✨ Features
+
+- **Accurate description:** a factual, literal sentence about what is in the photo
+- **Styled caption:** a short, catchy caption with emoji, ready to post
+- **Simple interface:** drag and drop an image, upload one, paste one, or use your webcam, then click a button
+- **Free to run:** BLIP runs locally and Groq offers a free API tier
+
+## 📸 Demo
+
+### 1. Home screen
+Upload a photo, then choose which kind of output you want.
+
+<img src="https://github.com/user-attachments/assets/82166a57-175e-4065-a397-894c90834152" alt="Home screen of the Image Caption Generator with an upload area and Description and Caption buttons" width="800">
+
+### 2. Sample input photo
+
+<img src="https://github.com/user-attachments/assets/f1e5b743-c236-4a45-942c-e98c52f941ab" alt="Sample photo of a father and son playing soccer on a grass field" width="450">
+
+### 3. Description output
+Clicking **Description** returns a factual description of the photo.
+
+<img src="https://github.com/user-attachments/assets/360e3468-0b7c-4ad3-889c-1f5ec306fbcb" alt="App showing the description: father and son playing soccer on the field" width="800">
+
+### 4. Caption output
+Clicking **Caption** returns a short, styled caption with an emoji.
+
+<img src="https://github.com/user-attachments/assets/e2485ae0-791d-4803-afd4-f0b125d106f1" alt="App showing the styled caption: Legacy kicks off on the field" width="800">
+
+### Example result
+
+| Output | Result |
+|---|---|
+| **Description** | father and son playing soccer on the field stock photos |
+| **Caption** | Legacy kicks off on the field. ⚽ |
+
+## 🧠 How It Works
+
+1. **Stage 1: Describe.** The image goes through BLIP (`stage1_describe.py`), which produces an accurate, literal description.
+2. **Stage 2: Style.** That description is sent to a language model on Groq (`stage2_style.py`), which rewrites it as a short, engaging caption.
+3. **Interface.** `app.py` connects both stages in a Gradio web app.
+
+```
+Photo ──► BLIP (describe) ──► Groq LLM (style) ──► Short caption
+```
+
+## 🛠️ Tech Stack
+
+- Python 3.9+
+- [BLIP](https://huggingface.co/Salesforce/blip-image-captioning-base) (Hugging Face Transformers and PyTorch) for image understanding
+- [Groq API](https://console.groq.com) for caption styling
+- [Gradio](https://www.gradio.app) for the web interface
+
+## 🚀 Getting Started
+
+### 1. Get a free Groq API key
 
 1. Go to https://console.groq.com
 2. Sign up (no credit card required)
-3. Create an API key (starts with `gsk_...`)
+3. Create an API key (it starts with `gsk_`)
 
-## Setup
+### 2. Clone the repository
+
+```powershell
+git clone https://github.com/neha7104/Image-Caption-Generator.git
+cd Image-Caption-Generator
+```
+
+### 3. Create a virtual environment and install dependencies
 
 ```powershell
 python -m venv venv
@@ -20,33 +77,63 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-## Set your API key
+### 4. Add your API key
 
-```powershell
-$env:GROQ_API_KEY="gsk_your-key-here"
+Copy `.env.example` to a new file named `.env` and put your key inside:
+
+```
+GROQ_API_KEY=gsk_your-key-here
 ```
 
-(Only lasts for the current terminal session — re-set it each time you open a new terminal, or add it to your system environment variables to persist.)
+> Never commit your `.env` file. It is already listed in `.gitignore`.
 
-## Run
+### 5. Run the app
 
 ```powershell
 python app.py
 ```
 
-First run downloads BLIP's weights (~990MB, one-time, needs internet). It'll print a local URL, e.g. `http://127.0.0.1:7860` — open that in your browser.
+The first run downloads the BLIP weights (about 990 MB, one time only, internet required). When you see `Ready.`, open **http://127.0.0.1:7861** in your browser.
 
-## Use it
+## 💡 Usage
 
-1. Upload any photo
-2. Click **Description** → accurate factual caption
-3. Click **Caption** → short, stylized caption
+1. Upload a photo.
+2. Click **Description** for an accurate, factual description.
+3. Click **Caption** for a short, styled caption.
 
-## Files
+> The **Description** button works without an API key. Only **Caption** needs one.
+
+## 📁 Project Structure
 
 | File | Purpose |
 |---|---|
-| `stage1_describe.py` | Accurate captioning using pretrained BLIP |
-| `stage2_style.py` | Rewrites the description into a short styled caption via Groq (free) — Claude/GPT versions also included if you'd rather use those |
-| `app.py` | The Gradio web app tying both together |
-| `requirements.txt` | Dependencies |
+| `app.py` | Gradio web app that ties both stages together |
+| `stage1_describe.py` | Accurate image description using pretrained BLIP |
+| `stage2_style.py` | Rewrites the description into a styled caption via Groq (Claude and GPT versions are also included) |
+| `requirements.txt` | Python dependencies |
+| `.env.example` | Template for your API key file |
+
+## ⚠️ Limitations
+
+- Descriptions come from a pretrained model, so they can occasionally include extra or slightly off wording.
+- Captions are generated by a language model, so the same photo may produce different captions each time.
+- The first launch needs an internet connection to download the model.
+
+## 🔧 Troubleshooting
+
+- **`model_not_found` error on Caption:** Groq retires models over time. Update the `GROQ_MODEL` value in `stage2_style.py` to a current model from the [Groq deprecations page](https://console.groq.com/docs/deprecations).
+- **`GROQ_API_KEY` error:** check that `.env` exists in the project folder and contains your key.
+- **First launch is slow:** the BLIP model is downloading. This only happens once.
+- **PowerShell blocks `Activate.ps1`:** run `Set-ExecutionPolicy -Scope Process Bypass` and try again.
+
+## 🔮 Future Improvements
+
+- Live webcam captioning with an on-screen caption overlay
+- Multiple caption styles (funny, professional, poetic)
+- Hashtag suggestions
+- Deployment on Hugging Face Spaces
+
+## 👩‍💻 Author
+
+**Neha Tathe**
+[GitHub](https://github.com/neha7104) · [LinkedIn](https://linkedin.com/in/neha-tathe-12517a36a)
