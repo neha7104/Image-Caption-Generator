@@ -1,0 +1,7 @@
+venv/
+venv2/
+__pycache__/
+.env
+API Key.txt
+*.pdf
+Fiverr Data Analytics Gig.txt

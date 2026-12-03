@@ -1,0 +1,6 @@
+gradio
+transformers
+torch
+pillow
+groq
+python-dotenv
